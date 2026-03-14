@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planktovie — Aquatic Organism Solutions for Research & Aquaculture</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Figtree:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --white:#fff;--snow:#fafbfc;--gray-50:#f4f6f8;--gray-100:#e8ecf0;
+  --gray-200:#d1d8e0;--gray-300:#b0b9c4;--gray-400:#8b95a3;
+  --gray-500:#6b7685;--gray-600:#4a5568;--gray-700:#2d3748;--gray-800:#1a202c;
+  --navy:#0f2b4c;--navy-light:#1b3a5c;
+  --teal:#007a6e;--teal-hover:#006b60;--teal-light:#e6f3f1;--teal-bg:#f0f8f7;
+  --blue:#2563eb;--blue-light:#eff4ff;
+  --green:#059669;--green-light:#ecfdf5;
+  --amber:#d97706;--amber-light:#fffbeb;
+  --red:#dc2626;
+  --serif:'Literata',Georgia,serif;
+  --sans:'Figtree',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --max-w:1100px;--nav-h:60px;--radius:6px;
+}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:var(--sans);color:var(--gray-700);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--teal);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:inherit}
+
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 1.75rem}
+.page{display:none}.page.active{display:block}
+
+/* ═══ NAV ═══ */
+.topbar{background:var(--navy);color:rgba(255,255,255,.75);font-size:.72rem;padding:.4rem 0}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:rgba(255,255,255,.75);transition:color .2s;margin-left:1rem;cursor:pointer}.topbar a:hover{color:#fff}
+.nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--gray-100)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.nav-left{display:flex;align-items:center;gap:2rem}
+.logo{display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.logo-mark{width:28px;height:28px}
+.logo-mark svg{width:100%;height:100%}
+.logo-text{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--navy);letter-spacing:-.01em}
+.nav-links{display:flex;gap:.15rem}
+.nav-link{padding:.35rem .7rem;font-size:.82rem;font-weight:500;color:var(--gray-600);border-radius:4px;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--gray-800);background:var(--gray-50)}
+.nav-link.active{color:var(--teal);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-search-box{display:flex;align-items:center;gap:.4rem;padding:.35rem .65rem;border:1px solid var(--gray-200);border-radius:4px;font-size:.8rem;color:var(--gray-400);transition:border-color .2s;cursor:pointer}
+.nav-search-box:hover{border-color:var(--gray-300)}
+.nav-search-box svg{flex-shrink:0}
+.nav-cart-btn{position:relative;display:flex;align-items:center;gap:.35rem;padding:.35rem .65rem;font-size:.82rem;font-weight:500;color:var(--gray-600);border:1px solid var(--gray-200);border-radius:4px;cursor:pointer;transition:all .15s}
+.nav-cart-btn:hover{border-color:var(--teal);color:var(--teal)}
+.cart-count{background:var(--teal);color:#fff;font-size:.6rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-5px;right:-5px}
+.cart-count.hide{display:none}
+.nav-quote{padding:.4rem .9rem;background:var(--teal);color:#fff;font-size:.8rem;font-weight:600;border-radius:4px;transition:all .15s;cursor:pointer}
+.nav-quote:hover{background:var(--teal-hover)}
+.hamburger{display:none;padding:.35rem;cursor:pointer;color:var(--gray-600)}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.55rem 1.1rem;font-size:.84rem;font-weight:600;border-radius:4px;transition:all .15s;cursor:pointer}
+.btn-teal{background:var(--teal);color:#fff;border:1px solid var(--teal)}.btn-teal:hover{background:var(--teal-hover);border-color:var(--teal-hover)}
+.btn-outline{background:transparent;color:var(--gray-600);border:1px solid var(--gray-200)}.btn-outline:hover{border-color:var(--gray-400);color:var(--gray-800)}
+.btn-sm{padding:.4rem .75rem;font-size:.78rem}
+.btn-white{background:#fff;color:var(--navy);border:1px solid #fff}.btn-white:hover{background:var(--gray-50)}
+
+/* ═══ HERO ═══ */
+.hero{padding:3.5rem 0 3rem;background:linear-gradient(170deg,var(--snow) 0%,var(--white) 100%);border-bottom:1px solid var(--gray-100)}
+.hero-grid{display:grid;grid-template-columns:1fr .85fr;gap:3rem;align-items:center}
+.hero-eyebrow{font-family:var(--mono);font-size:.68rem;font-weight:500;color:var(--teal);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+.hero h1{font-family:var(--serif);font-size:2.25rem;font-weight:700;line-height:1.2;color:var(--navy);letter-spacing:-.02em;margin-bottom:.85rem}
+.hero-desc{font-size:.95rem;color:var(--gray-500);line-height:1.7;margin-bottom:1.75rem;max-width:440px}
+.hero-btns{display:flex;gap:.6rem;margin-bottom:2rem}
+.hero-certifications{display:flex;gap:1.25rem;padding-top:1.25rem;border-top:1px solid var(--gray-100)}
+.hero-cert{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--gray-500)}
+.hero-cert svg{color:var(--teal);flex-shrink:0}
+.hero-visual{background:var(--gray-50);border:1px solid var(--gray-100);border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:5/4}
+.hero-visual-inner{padding:2.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
+.hero-visual-icon{font-size:3.5rem;margin-bottom:1rem;opacity:.35}
+.hero-visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;width:100%;max-width:260px}
+.hv-stat{padding:.65rem;background:var(--white);border:1px solid var(--gray-100);border-radius:4px;text-align:center}
+.hv-stat .n{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--navy)}
+.hv-stat .l{font-size:.62rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-top:.1rem}
+
+/* ═══ NOTICE BAR ═══ */
+.notice-bar{background:var(--navy);color:#fff;padding:.85rem 0;font-size:.82rem}
+.notice-inner{display:flex;justify-content:center;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.notice-item{display:flex;align-items:center;gap:.4rem;font-weight:500;opacity:.85}
+.notice-item svg{flex-shrink:0;opacity:.65}
+
+/* ═══ SECTIONS ═══ */
+.sec{padding:3.5rem 0}
+.sec-label{font-family:var(--mono);font-size:.65rem;font-weight:500;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem}
+.sec-title{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.sec-desc{color:var(--gray-500);margin-top:.35rem;max-width:480px;font-size:.9rem}
+.sec-header{margin-bottom:2rem}
+.sec-border{border-top:1px solid var(--gray-100)}
+
+/* ═══ DOMAINS ═══ */
+.domains-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+.dm-card{padding:1.5rem;border:1px solid var(--gray-100);border-radius:var(--radius);transition:all .2s;background:var(--white)}
+.dm-card:hover{border-color:var(--teal);box-shadow:0 2px 12px rgba(0,122,110,.06)}
+.dm-badge{display:inline-block;padding:.15rem .5rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:3px;margin-bottom:.85rem}
+.dm-badge.research{background:var(--teal-light);color:var(--teal)}
+.dm-badge.aqua{background:var(--blue-light);color:var(--blue)}
+.dm-badge.aquar{background:var(--green-light);color:var(--green)}
+.dm-card h3{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:.4rem}
+.dm-card p{font-size:.84rem;color:var(--gray-500);line-height:1.65}
+
+/* ═══ CATALOG CATEGORIES ═══ */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.cc{padding:.85rem;border:1px solid var(--gray-100);border-radius:4px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.65rem;background:var(--white)}
+.cc:hover{border-color:var(--teal);background:var(--teal-bg)}
+.cc-icon{width:34px;height:34px;background:var(--gray-50);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.cc h4{font-size:.82rem;font-weight:600;color:var(--gray-700)}.cc span{font-size:.68rem;color:var(--gray-400)}
+
+/* ═══ SHOP ═══ */
+.shop-lay{display:grid;grid-template-columns:200px 1fr;gap:2rem}
+.sidebar{position:sticky;top:calc(var(--nav-h) + 1.5rem);align-self:start}
+.sidebar h3{font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--gray-400);margin-bottom:.5rem;margin-top:1.25rem}.sidebar h3:first-child{margin-top:0}
+.fl{list-style:none}
+.fl li{padding:.3rem 0;font-size:.82rem;color:var(--gray-500);cursor:pointer;transition:color .15s;display:flex;justify-content:space-between}
+.fl li:hover,.fl li.on{color:var(--teal);font-weight:500}
+.fl .c{font-size:.68rem;color:var(--gray-300);font-weight:400}
+.shop-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:.85rem;margin-bottom:1rem;border-bottom:1px solid var(--gray-100)}
+.shop-top .r{font-size:.8rem;color:var(--gray-400)}
+.shop-top select{padding:.3rem .55rem;border:1px solid var(--gray-200);border-radius:4px;font-size:.78rem;color:var(--gray-600);background:var(--white)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.pc{border:1px solid var(--gray-100);border-radius:var(--radius);overflow:hidden;transition:all .2s;background:var(--white);cursor:pointer}
+.pc:hover{border-color:var(--gray-200);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.pc-img{height:180px;background:var(--gray-50);display:flex;align-items:center;justify-content:center;position:relative;padding:.75rem}
+.pc-img img{max-width:100%;max-height:100%;object-fit:contain}
+.pc-tag{position:absolute;top:.45rem;left:.45rem;padding:.12rem .4rem;font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-radius:3px}
+.tag-best{background:var(--teal-light);color:var(--teal)}.tag-pro{background:var(--blue-light);color:var(--blue)}.tag-sale{background:var(--amber-light);color:var(--amber)}.tag-brand{background:#f3f0ff;color:#6d28d9}
+.pc-body{padding:.85rem}
+.pc-cat{font-family:var(--mono);font-size:.58rem;font-weight:500;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.pc-name{font-size:.84rem;font-weight:600;color:var(--gray-700);line-height:1.3;margin-bottom:.35rem}
+.pc-price{font-family:var(--mono);font-size:.88rem;font-weight:600;color:var(--navy)}
+.pc-btn{display:block;width:100%;margin-top:.6rem;padding:.42rem;background:var(--teal);color:#fff;font-size:.74rem;font-weight:600;border-radius:4px;text-align:center;border:none;cursor:pointer;transition:all .15s}.pc-btn:hover{background:var(--teal-hover)}
+
+/* ═══ INNER PAGE HEADER ═══ */
+.pg-head{padding:2rem 0;background:var(--snow);border-bottom:1px solid var(--gray-100)}
+.crumb{font-family:var(--mono);font-size:.68rem;color:var(--gray-400);margin-bottom:.65rem}
+.crumb a{color:var(--gray-400);cursor:pointer;transition:color .15s}.crumb a:hover{color:var(--teal)}
+.pg-head h1{font-family:var(--serif);font-size:1.75rem;font-weight:700;color:var(--navy)}
+.pg-head p{color:var(--gray-500);margin-top:.3rem;max-width:520px;font-size:.9rem}
+
+/* ═══ CONTENT ═══ */
+.prose{max-width:660px}
+.prose h2{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--navy);margin:2rem 0 .5rem}
+.prose p{color:var(--gray-500);line-height:1.75;margin-bottom:.85rem;font-size:.9rem}
+
+/* ═══ TEAM ═══ */
+.team-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.tm{padding:1.25rem;border:1px solid var(--gray-100);border-radius:var(--radius);text-align:center;background:var(--white);transition:border-color .2s}
+.tm:hover{border-color:var(--teal)}
+.tm-av{width:52px;height:52px;border-radius:50%;margin:0 auto .65rem;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:#fff;background:var(--navy)}
+.tm h4{font-size:.86rem;font-weight:600;color:var(--gray-700)}.tm .role{font-size:.68rem;color:var(--teal);font-weight:600;margin-top:.1rem}
+.tm p{font-size:.74rem;color:var(--gray-400);margin-top:.35rem;line-height:1.5}
+
+/* ═══ FEATURES ═══ */
+.feat-g{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.ft{display:flex;gap:.75rem;padding:1rem;border:1px solid var(--gray-100);border-radius:var(--radius)}
+.ft-icon{width:36px;height:36px;border-radius:4px;background:var(--teal-light);color:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;font-weight:700}
+.ft h4{font-size:.84rem;font-weight:600;color:var(--gray-700);margin-bottom:.15rem}
+.ft p{font-size:.78rem;color:var(--gray-400);line-height:1.5}
+
+/* ═══ TRAINING ═══ */
+.tr-g{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.tr-card{padding:1.5rem;border:1px solid var(--gray-100);border-radius:var(--radius);transition:all .2s;background:var(--white)}
+.tr-card:hover{border-color:var(--teal)}
+.tr-label{display:inline-block;padding:.12rem .4rem;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:3px;margin-bottom:.65rem;background:var(--teal-light);color:var(--teal)}
+.tr-card h3{font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--navy);margin-bottom:.35rem}
+.tr-card p{font-size:.82rem;color:var(--gray-500);line-height:1.6;margin-bottom:1rem}
+
+/* ═══ RESOURCES ═══ */
+.res-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.rc{padding:1.25rem;border:1px solid var(--gray-100);border-radius:var(--radius);cursor:pointer;transition:all .2s}
+.rc:hover{border-color:var(--teal)}
+.rc-type{font-family:var(--mono);font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem}
+.rc-type.t1{color:var(--teal)}.rc-type.t2{color:var(--blue)}.rc-type.t3{color:#7c3aed}.rc-type.t4{color:var(--amber)}.rc-type.t5{color:var(--green)}.rc-type.t6{color:var(--gray-500)}
+.rc h4{font-size:.9rem;font-weight:600;color:var(--gray-700);margin-bottom:.25rem}
+.rc p{font-size:.78rem;color:var(--gray-400);line-height:1.5}
+
+/* ═══ FAQ ═══ */
+.fq{border-bottom:1px solid var(--gray-100);padding:1rem 0;cursor:pointer}
+.fq-q{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem;color:var(--gray-700)}
+.fq-q .t{font-size:1rem;color:var(--gray-300);transition:all .2s}
+.fq.open .t{transform:rotate(45deg);color:var(--teal)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .3s;font-size:.84rem;color:var(--gray-500);line-height:1.7}
+.fq.open .fq-a{max-height:200px;padding-top:.5rem}
+
+/* ═══ CONTACT ═══ */
+.contact-lay{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.72rem;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
+.fg input,.fg textarea,.fg select{width:100%;padding:.55rem .7rem;border:1px solid var(--gray-200);border-radius:4px;background:var(--white);color:var(--gray-700);transition:border-color .15s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-light)}
+.fg textarea{resize:vertical;min-height:90px}
+.ci h3{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--navy);margin-bottom:.65rem}
+.ci>p{font-size:.88rem;color:var(--gray-500);line-height:1.7;margin-bottom:1.25rem}
+.cd{display:flex;align-items:center;gap:.6rem;margin-bottom:.65rem;font-size:.84rem;color:var(--gray-600)}
+.cd-ic{width:30px;height:30px;border-radius:4px;background:var(--teal-light);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
+
+/* ═══ CTA ═══ */
+.cta-sec{padding:3rem 0;background:var(--navy);color:#fff;text-align:center}
+.cta-sec h2{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin-bottom:.4rem}
+.cta-sec p{color:rgba(255,255,255,.6);margin-bottom:1.5rem;font-size:.9rem}
+.cta-btns{display:flex;gap:.6rem;justify-content:center}
+
+/* ═══ CART ═══ */
+.c-over{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:2000;opacity:0;pointer-events:none;transition:opacity .2s}
+.c-over.open{opacity:1;pointer-events:all}
+.c-draw{position:fixed;top:0;right:-400px;width:380px;max-width:90vw;height:100vh;background:var(--white);border-left:1px solid var(--gray-100);z-index:2001;transition:right .3s ease;display:flex;flex-direction:column}
+.c-draw.open{right:0}
+.c-head{padding:1.15rem 1.25rem;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;align-items:center}
+.c-head h3{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--navy)}
+.c-x{font-size:1.3rem;color:var(--gray-300);cursor:pointer;padding:.15rem;transition:color .15s}.c-x:hover{color:var(--gray-600)}
+.c-body{flex:1;overflow-y:auto;padding:1rem 1.25rem}
+.c-empty{text-align:center;padding:3rem 1rem;color:var(--gray-400);font-size:.86rem}
+.c-item{display:flex;gap:.75rem;padding:.85rem 0;border-bottom:1px solid var(--gray-100)}
+.c-item-img{width:48px;height:48px;background:var(--gray-50);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.c-item-info{flex:1}
+.c-item-name{font-size:.8rem;font-weight:600;color:var(--gray-700)}.c-item-price{font-family:var(--mono);font-size:.78rem;color:var(--teal);margin-top:.1rem}
+.c-item-qty{display:flex;align-items:center;gap:.4rem;margin-top:.35rem}
+.c-item-qty button{width:22px;height:22px;border:1px solid var(--gray-200);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--gray-500);background:var(--white);cursor:pointer;transition:all .15s}.c-item-qty button:hover{border-color:var(--teal);color:var(--teal)}
+.c-item-qty span{font-size:.8rem;font-weight:600;min-width:16px;text-align:center}
+.c-item-rm{font-size:.66rem;color:var(--gray-300);cursor:pointer;margin-top:.25rem;transition:color .15s}.c-item-rm:hover{color:var(--red)}
+.c-foot{padding:1.15rem 1.25rem;border-top:1px solid var(--gray-100)}
+.c-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem}
+.c-total .tl{font-size:.84rem;color:var(--gray-500)}.c-total .tv{font-family:var(--mono);font-size:1.05rem;font-weight:700;color:var(--navy)}
+.c-checkout{width:100%;padding:.6rem;background:var(--teal);color:#fff;font-size:.84rem;font-weight:600;border-radius:4px;border:none;cursor:pointer;transition:all .15s}.c-checkout:hover{background:var(--teal-hover)}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;padding:.6rem 1rem;border-radius:4px;font-size:.8rem;font-weight:500;z-index:3000;transform:translateY(60px);opacity:0;transition:all .25s ease;display:flex;align-items:center;gap:.4rem}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ═══ FOOTER ═══ */
+.footer{padding:2.5rem 0 1.25rem;border-top:1px solid var(--gray-100);background:var(--snow)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:1.75rem;margin-bottom:2rem}
+.foot-brand p{font-size:.78rem;color:var(--gray-400);line-height:1.65;margin-top:.6rem;max-width:250px}
+.foot-col h5{font-family:var(--mono);font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--gray-400);margin-bottom:.6rem}
+.foot-col a{display:block;font-size:.78rem;color:var(--gray-500);margin-bottom:.35rem;cursor:pointer;transition:color .15s}.foot-col a:hover{color:var(--teal)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;border-top:1px solid var(--gray-100);font-size:.68rem;color:var(--gray-400)}
+.foot-bottom a{color:var(--gray-400);margin-left:.75rem;cursor:pointer}.foot-bottom a:hover{color:var(--teal)}
+.foot-certs{display:flex;gap:1.5rem;align-items:center}
+.foot-certs span{font-size:.65rem;color:var(--gray-400);display:flex;align-items:center;gap:.3rem}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}.hero-visual{display:none}
+  .domains-grid,.res-g{grid-template-columns:1fr 1fr}
+  .tr-g,.feat-g,.contact-lay{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}.pg{grid-template-columns:repeat(2,1fr)}
+  .shop-lay{grid-template-columns:1fr}.sidebar{display:none}
+  .team-g{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links,.nav-search-box{display:none}.hamburger{display:block}
+  .topbar-inner{font-size:.65rem}
+  .cat-grid,.pg,.team-g,.domains-grid,.res-g,.foot-grid{grid-template-columns:1fr}
+  .wrap{padding:0 1.15rem}
+  .hero h1{font-size:1.7rem}
+  .notice-inner{flex-direction:column;gap:.5rem}
+  .hero-btns,.cta-btns{flex-direction:column}
+  .stats-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar"><div class="wrap topbar-inner">
+  <span>Serving research centers, hatcheries & aquarists since 2016 — Marseille, France</span>
+  <div><a onclick="go('resources')">Publications</a><a onclick="go('about')">Careers</a><a>My Account</a></div>
+</div></div>
+
+<!-- NAV -->
+<nav class="nav"><div class="wrap nav-inner">
+  <div class="nav-left">
+    <div class="logo" onclick="go('home')">
+      <div class="logo-mark"><img src="https://planktovie.biz/wp-content/uploads/2018/09/plankto-logo-short-e1685367756173.png" alt="Planktovie" style="width:100%;height:100%;object-fit:contain"></div>
+      <span class="logo-text">PLANKTOVIE</span>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active" onclick="go('home')">Home</div>
+      <div class="nav-link" onclick="go('shop')">Catalog</div>
+      <div class="nav-link" onclick="go('brand')">Our Brand</div>
+      <div class="nav-link" onclick="go('training')">Training</div>
+      <div class="nav-link" onclick="go('resources')">Resources</div>
+      <div class="nav-link" onclick="go('about')">About</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Search catalog</div>
+    <div class="nav-cart-btn" onclick="toggleCart()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Cart <span class="cart-count hide" id="cartBadge">0</span></div>
+    <div class="nav-quote" onclick="go('contact')">Request Quote</div>
+    <div class="hamburger" onclick="toggleMobile()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
+  </div>
+</div></nav>
+
+<!-- CART -->
+<div class="c-over" id="cOver" onclick="toggleCart()"></div>
+<div class="c-draw" id="cDraw">
+  <div class="c-head"><h3>Your Cart</h3><div class="c-x" onclick="toggleCart()">×</div></div>
+  <div class="c-body" id="cBody"><div class="c-empty">Your cart is empty.<br>Browse our catalog to get started.</div></div>
+  <div class="c-foot"><div class="c-total"><span class="tl">Subtotal (excl. VAT)</span><span class="tv" id="cTotal">€0.00</span></div><button class="c-checkout">Proceed to Checkout</button></div>
+</div>
+<div class="toast" id="toast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> <span id="toastMsg">Added</span></div>
+
+<!-- ═══════ HOME ═══════ -->
+<div class="page active" id="page-home">
+  <section class="hero"><div class="wrap"><div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Aquatic Organism Solutions</div>
+      <h1>Nutritional solutions &amp; precision equipment for aquatic research</h1>
+      <p class="hero-desc">We develop and market research-grade nutritional solutions and equipment for the maintenance of aquatic organisms in captivity — serving laboratories, hatcheries, and aquarists worldwide.</p>
+      <div class="hero-btns">
+        <button class="btn btn-teal" onclick="go('shop')">Browse Catalog →</button>
+        <button class="btn btn-outline" onclick="go('contact')">Request a Quote</button>
+      </div>
+      <div class="hero-certifications">
+        <div class="hero-cert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> IDEXX Certified</div>
+        <div class="hero-cert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> CNRS Partnership</div>
+        <div class="hero-cert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> EU H2020 Funded</div>
+      </div>
+    </div>
+    <div class="hero-visual"><div class="hero-visual-inner" style="padding:1.5rem">
+      <img src="https://planktovie.biz/wp-content/uploads/2020/09/1-300x300.png" alt="FishGun D2" style="max-width:180px;margin-bottom:1.25rem;opacity:.85">
+      <div class="hero-visual-grid">
+        <div class="hv-stat"><div class="n">20+</div><div class="l">Years Expertise</div></div>
+        <div class="hv-stat"><div class="n">58</div><div class="l">Products</div></div>
+        <div class="hv-stat"><div class="n">40+</div><div class="l">Countries</div></div>
+        <div class="hv-stat"><div class="n">100%</div><div class="l">Certified</div></div>
+      </div>
+    </div></div>
+  </div></div></section>
+
+  <div class="notice-bar"><div class="wrap notice-inner">
+    <div class="notice-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> IDEXX Sanitary Certified</div>
+    <div class="notice-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Shipping to 40+ Countries</div>
+    <div class="notice-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> CNRS Research Partner</div>
+    <div class="notice-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 3 20 16 16 16"/></svg> Training Programs Available</div>
+  </div></div>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-header"><div class="sec-label">Application Domains</div><h2 class="sec-title">Serving three critical sectors</h2><p class="sec-desc">Precision aquatic nutrition across scientific research, aquaculture, and the aquarium hobby.</p></div>
+    <div class="domains-grid">
+      <div class="dm-card"><div class="dm-badge research">Research</div><h3>Scientific Research</h3><p>Nutritional solutions for zebrafish (Danio rerio) and other model organisms. CNRS-partnered protocols with IDEXX-certified health standards used in laboratories worldwide.</p></div>
+      <div class="dm-card"><div class="dm-badge aqua">Aquaculture</div><h3>Aquaculture &amp; Hatcheries</h3><p>High-performance feed systems and live plankton cultures for fish farms and hatcheries. Designed for reproducible, scalable nutrition protocols at industrial scale.</p></div>
+      <div class="dm-card"><div class="dm-badge aquar">Aquariology</div><h3>Aquariology</h3><p>Research-grade nutrition now accessible for reef aquariums and ornamental species. Coral feeds, live rotifers, premium salts, water testing, and expert consulting.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec sec-border"><div class="wrap">
+    <div class="sec-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem"><div><div class="sec-label">Product Catalog</div><h2 class="sec-title">Browse by category</h2></div><button class="btn btn-outline btn-sm" onclick="go('shop')">View All Products →</button></div>
+    <div class="cat-grid">
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">🧫</div><div><h4>Live &amp; Preserved Feed</h4><span>19 products</span></div></div>
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">🥄</div><div><h4>Dry Feed</h4><span>8 products</span></div></div>
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">⚙️</div><div><h4>Equipment</h4><span>10 products</span></div></div>
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">🎯</div><div><h4>Feed Dispensers</h4><span>6 products</span></div></div>
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">🧂</div><div><h4>Aquarium Salts</h4><span>4 products</span></div></div>
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">💊</div><div><h4>Supplements</h4><span>5 products</span></div></div>
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">📊</div><div><h4>Tests &amp; Analysis</h4><span>6 products</span></div></div>
+      <div class="cc" onclick="go('shop')"><div class="cc-icon">🛡️</div><div><h4>Pest &amp; Water Control</h4><span>4 products</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec sec-border" style="padding:2.5rem 0"><div class="wrap">
+    <div class="sec-header" style="text-align:center;margin-bottom:1.5rem"><div class="sec-label">Trusted By</div><h2 class="sec-title" style="font-size:1.2rem">Leading research institutions and partners worldwide</h2></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;opacity:.55;filter:grayscale(1)">
+      <img src="https://planktovie.biz/wp-content/uploads/2018/09/cnrsm.png" alt="CNRS" style="height:40px;object-fit:contain">
+      <img src="https://planktovie.biz/wp-content/uploads/2018/09/SCIENCEFORSANTE22.png" alt="INSERM" style="height:35px;object-fit:contain">
+      <img src="https://planktovie.biz/wp-content/uploads/2018/09/logo-institut-pasteur232.png" alt="Institut Pasteur" style="height:40px;object-fit:contain">
+      <img src="https://planktovie.biz/wp-content/uploads/2018/09/ROCHE2-1.png" alt="Roche" style="height:30px;object-fit:contain">
+      <img src="https://planktovie.biz/wp-content/uploads/2019/04/max.png" alt="Max Planck" style="height:35px;object-fit:contain">
+      <img src="https://planktovie.biz/wp-content/uploads/2019/04/iaea-logo.png" alt="IAEA" style="height:35px;object-fit:contain">
+      <img src="https://planktovie.biz/wp-content/uploads/2018/09/champalimaud222.png" alt="Champalimaud" style="height:30px;object-fit:contain">
+      <img src="https://planktovie.biz/wp-content/uploads/2018/11/skretting.png" alt="Skretting" style="height:28px;object-fit:contain">
+    </div>
+  </div></section>
+
+  <section class="cta-sec"><div class="wrap">
+    <h2>Laboratory, hatchery, or retail professional?</h2>
+    <p>Contact us for institutional pricing and volume discounts.</p>
+    <div class="cta-btns"><button class="btn btn-white" onclick="go('contact')">Request a Quote</button><button class="btn btn-outline" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2)" onclick="go('about')">About Our Team</button></div>
+  </div></section>
+</div>
+
+<!-- ═══════ SHOP ═══════ -->
+<div class="page" id="page-shop">
+  <div class="pg-head"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Catalog</div><h1>Product Catalog</h1><p>58 products for research laboratories, aquaculture facilities, and aquarists.</p></div></div>
+  <section class="sec" style="padding-top:1.5rem"><div class="wrap"><div class="shop-lay">
+    <aside class="sidebar">
+      <h3>Categories</h3><ul class="fl"><li class="on">All Products <span class="c">58</span></li><li>Live & Preserved Feed <span class="c">19</span></li><li>Dry Feed <span class="c">8</span></li><li>Equipment <span class="c">10</span></li><li>Feed Dispensers <span class="c">6</span></li><li>Salts <span class="c">4</span></li><li>Supplements <span class="c">5</span></li><li>Tests & Analysis <span class="c">6</span></li><li>Pest Control <span class="c">4</span></li><li>Consulting <span class="c">2</span></li></ul>
+      <h3>Brands</h3><ul class="fl"><li>Planktovie <span class="c">16</span></li><li>Royal Nature <span class="c">6</span></li><li>Reef Nutrition <span class="c">2</span></li><li>Skretting <span class="c">1</span></li><li>APBreed <span class="c">1</span></li></ul>
+      <h3>Audience</h3><ul class="fl"><li>Scientist</li><li>Aquaculturist</li><li>Aquarist</li></ul>
+    </aside>
+    <div>
+      <div class="shop-top"><span class="r">Showing 24 products</span><select><option>Default sorting</option><option>Price: low → high</option><option>Price: high → low</option><option>Newest first</option></select></div>
+      <div class="pg" id="productGrid"></div>
+    </div>
+  </div></div></section>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<div class="page" id="page-about">
+  <div class="pg-head"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / About</div><h1>About Planktovie</h1><p>Founded in 2016 in Marseille, France — advancing aquatic organism nutrition through rigorous science.</p></div></div>
+  <section class="sec"><div class="wrap">
+    <div class="prose">
+      <h2>Our Story</h2>
+      <p>Modern aquariology techniques have made it possible to maintain and reproduce species of corals and fish that previously could not survive outside their natural habitats. Simultaneously, biomedical research has increasingly turned to aquatic organisms — the zebrafish (Danio rerio) is now used in nearly every research center worldwide to study cancer and other diseases.</p>
+      <p>Despite this growing demand, nutritional solutions meeting the very specific needs of captive-bred aquatic organisms were severely lacking. Planktovie was founded to bridge this gap — offering laboratories and the aquarium market research-grade nutrient solutions and precision equipment.</p>
+      <h2>Our Mission</h2>
+      <p>We develop, produce, and distribute nutritional solutions and equipment responding to the highest standards for maintaining aquatic organisms in captivity — serving scientific research, aquaculture, and the aquarium hobby across more than 40 countries.</p>
+    </div>
+    <div class="sec-header" style="margin-top:2.5rem"><div class="sec-label">Leadership</div><h2 class="sec-title">Our Team</h2></div>
+    <div class="team-g">
+      <div class="tm"><div class="tm-av" style="background:none"><img src="https://planktovie.biz/wp-content/uploads/2018/09/Team-240x240.jpg" alt="OD" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><h4>Olivier Detournay, PhD</h4><div class="role">Founder & CSO</div><p>Doctorate in cancer immunology, Université Libre de Bruxelles</p></div>
+      <div class="tm"><div class="tm-av" style="background:none"><img src="https://planktovie.biz/wp-content/uploads/2018/10/emmanuel-240x240.jpeg" alt="ES" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><h4>Emmanuel Sobra</h4><div class="role">Chairman</div><p>Notarial training in law and business law, international experience</p></div>
+      <div class="tm"><div class="tm-av" style="background:none"><img src="https://planktovie.biz/wp-content/uploads/2022/12/CL.png" alt="CL" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><h4>Cyril Lefranc, PhD</h4><div class="role">Corporate Engineer</div><p>Computational fluid dynamics applied to biology</p></div>
+      <div class="tm"><div class="tm-av" style="background:none"><img src="https://planktovie.biz/wp-content/uploads/2020/09/eric-rottinger-1-240x240.jpg" alt="ER" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><h4>Eric Röttinger, PhD</h4><div class="role">Scientific Board</div><p>CNRS research director, Institute for Research on Cancer and Aging, Nice</p></div>
+      <div class="tm"><div class="tm-av" style="background:none"><img src="https://planktovie.biz/wp-content/uploads/2022/12/BR.png" alt="BR" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><h4>Baptiste Roumezi, PhD</h4><div class="role">R&D Project Lead</div><p>Microbiology & Biotechnology, microalgae bioproduction specialist</p></div>
+      <div class="tm"><div class="tm-av" style="background:none"><img src="https://planktovie.biz/wp-content/uploads/2022/12/EVA.png" alt="EF" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><h4>Eva Farinel</h4><div class="role">Biology Researcher</div><p>Cultivation and maintenance of dinoflagellates</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ═══════ BRAND ═══════ -->
+<div class="page" id="page-brand">
+  <div class="pg-head"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Our Brand</div><h1>Our Brand &amp; Technology</h1><p>Proprietary solutions developed in partnership with CNRS and validated through peer-reviewed research.</p></div></div>
+  <section class="sec"><div class="wrap">
+    <div class="prose">
+      <h2>FishGun Feed Dispensers</h2>
+      <p>Semi-automatic dispensers designed to improve feeding reproducibility and precision while eliminating musculoskeletal strain for laboratory technicians. The FishGun D2 handles solid feeds across all zebrafish developmental stages. The L2 adds live zooplankton transport capability.</p>
+      <h2>Growing Micro Feed Lines</h2>
+      <p>A stable extruded feed with neutral buoyancy suitable for all stages of fish development, from larval to adult. Growing Micro Asta+ is enriched with Astaxanthin, strengthening both coloration and immune response in marine fish and invertebrates.</p>
+      <h2>Live Plankton Cultures</h2>
+      <p>We cultivate zooplankton (rotifers, Daphnia, Artemia) fed with carefully selected phytoplankton diets rich in Astaxanthin. All live cultures undergo regular IDEXX sanitary testing.</p>
+      <h2>Photo-Bioreactor Technology</h2>
+      <p>In partnership with CNRS, we developed photo-bioreactors for high-yield production of difficult microalgae species such as dinoflagellates — now available to the scientific community worldwide.</p>
+    </div>
+    <div class="sec-header" style="margin-top:2.5rem"><div class="sec-label">Quality Assurance</div><h2 class="sec-title">Our Standards</h2></div>
+    <div class="feat-g">
+      <div class="ft"><div class="ft-icon">✓</div><div><h4>IDEXX Sanitary Certification</h4><p>Regular testing through accredited IDEXX laboratories for all live cultures</p></div></div>
+      <div class="ft"><div class="ft-icon">✓</div><div><h4>CNRS Research Partnership</h4><p>Co-developed protocols with France's national centre for scientific research</p></div></div>
+      <div class="ft"><div class="ft-icon">✓</div><div><h4>EU Horizon 2020 Funding</h4><p>Research programmes backed by European Horizon 2020 grants</p></div></div>
+      <div class="ft"><div class="ft-icon">✓</div><div><h4>Peer-Reviewed Publications</h4><p>Protocols validated and published in scientific literature</p></div></div>
+    </div>
+    <div class="sec-header" style="margin-top:2.5rem"><div class="sec-label">Distribution Partners</div><h2 class="sec-title">Brands We Carry</h2></div>
+    <div class="cat-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="cc"><div class="cc-icon">🌊</div><div><h4>Royal Nature</h4><span>Salts & Supplements</span></div></div>
+      <div class="cc"><div class="cc-icon">🦐</div><div><h4>Reef Nutrition</h4><span>Preserved Feed</span></div></div>
+      <div class="cc"><div class="cc-icon">🐟</div><div><h4>Skretting</h4><span>Gemma Micro</span></div></div>
+      <div class="cc"><div class="cc-icon">🧬</div><div><h4>APBreed</h4><span>Live Cultures</span></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ═══════ TRAINING ═══════ -->
+<div class="page" id="page-training">
+  <div class="pg-head"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Training</div><h1>Training Programmes</h1><p>Expert-led courses for laboratory technicians, aquaculturists, and aquarists.</p></div></div>
+  <section class="sec"><div class="wrap"><div class="tr-g">
+    <div class="tr-card"><div class="tr-label">Laboratory</div><h3>Zebrafish Facility Management</h3><p>Comprehensive training covering husbandry protocols, nutrition regimens, breeding techniques, and equipment maintenance for zebrafish research facilities.</p><button class="btn btn-outline btn-sm" onclick="go('contact')">Inquire About This Programme →</button></div>
+    <div class="tr-card"><div class="tr-label">Aquaculture</div><h3>Hatchery Nutrition Protocols</h3><p>Optimal feeding strategies, live feed production, and quality control procedures for commercial hatchery operations at scale.</p><button class="btn btn-outline btn-sm" onclick="go('contact')">Inquire About This Programme →</button></div>
+    <div class="tr-card"><div class="tr-label">Equipment</div><h3>FishGun Operation &amp; Maintenance</h3><p>Hands-on training for FishGun D2 and L2 dispensing systems, including calibration, cleaning protocols, and troubleshooting.</p><button class="btn btn-outline btn-sm" onclick="go('contact')">Inquire About This Programme →</button></div>
+    <div class="tr-card"><div class="tr-label">Microalgae</div><h3>Plankton &amp; Microalgae Culture</h3><p>Advanced techniques for cultivating microalgae and zooplankton including rotifers, Daphnia, and Artemia for research and production.</p><button class="btn btn-outline btn-sm" onclick="go('contact')">Inquire About This Programme →</button></div>
+  </div></div></section>
+</div>
+
+<!-- ═══════ RESOURCES ═══════ -->
+<div class="page" id="page-resources">
+  <div class="pg-head"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Resources</div><h1>Resources &amp; Publications</h1><p>Protocols, peer-reviewed publications, video tutorials, and sanitary certificates.</p></div></div>
+  <section class="sec"><div class="wrap">
+    <div class="sec-header"><div class="sec-label">Library</div><h2 class="sec-title">Documentation</h2></div>
+    <div class="res-g">
+      <div class="rc"><div class="rc-type t1">Protocols</div><h4>Feeding Protocols</h4><p>Step-by-step protocols for optimal nutrition of zebrafish and model organisms.</p></div>
+      <div class="rc"><div class="rc-type t2">Publications</div><h4>Scientific Publications</h4><p>Peer-reviewed papers supporting efficacy of our nutritional solutions.</p></div>
+      <div class="rc"><div class="rc-type t3">Video Tutorials</div><h4>Equipment &amp; Setup Guides</h4><p>Video guides for equipment setup, feed preparation, and maintenance.</p></div>
+      <div class="rc"><div class="rc-type t4">Certificates</div><h4>Sanitary Certificates</h4><p>IDEXX certification reports and health documentation for live cultures.</p></div>
+      <div class="rc"><div class="rc-type t5">Useful Links</div><h4>Partner Resources</h4><p>Curated references to institutions, industry organizations, and partners.</p></div>
+      <div class="rc"><div class="rc-type t6">Blog</div><h4>News &amp; Updates</h4><p>Event recaps, product launches, and insights from the Planktovie team.</p></div>
+    </div>
+    <div class="sec-header" style="margin-top:2.5rem"><div class="sec-label">FAQ</div><h2 class="sec-title">Frequently Asked Questions</h2></div>
+    <div>
+      <div class="fq" onclick="this.classList.toggle('open')"><div class="fq-q">How should live rotifers be stored upon delivery? <span class="t">+</span></div><div class="fq-a">Store at room temperature (20–25°C) and use within the specified shelf life printed on the container. Gently swirl before use to ensure even distribution of organisms.</div></div>
+      <div class="fq" onclick="this.classList.toggle('open')"><div class="fq-q">What is the shelf life of Growing Micro? <span class="t">+</span></div><div class="fq-a">12 months when stored in a cool, dry environment. Once opened, use within 3 months and keep the container sealed with included desiccant bags.</div></div>
+      <div class="fq" onclick="this.classList.toggle('open')"><div class="fq-q">Do you ship internationally? <span class="t">+</span></div><div class="fq-a">Yes, we ship to over 40 countries. Live products require special shipping arrangements — please contact us for international shipping quotes and estimated timelines.</div></div>
+      <div class="fq" onclick="this.classList.toggle('open')"><div class="fq-q">Is institutional or volume pricing available? <span class="t">+</span></div><div class="fq-a">Yes. We offer dedicated pricing for research institutions, universities, and bulk orders. Please submit a Request Quote form and our team will respond within 24 hours.</div></div>
+      <div class="fq" onclick="this.classList.toggle('open')"><div class="fq-q">What certifications do your products carry? <span class="t">+</span></div><div class="fq-a">All live cultures undergo regular IDEXX sanitary testing. Our protocols are developed in partnership with CNRS and validated through peer-reviewed scientific publications.</div></div>
+      <div class="fq" onclick="this.classList.toggle('open')"><div class="fq-q">What maintenance does the FishGun require? <span class="t">+</span></div><div class="fq-a">The FishGun requires cleaning after each use cycle as described in the included manual. We offer maintenance service contracts and on-site training programmes.</div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<div class="page" id="page-contact">
+  <div class="pg-head"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Contact</div><h1>Request a Quote</h1><p>Get in touch for institutional pricing, custom solutions, or technical inquiries.</p></div></div>
+  <section class="sec"><div class="wrap"><div class="contact-lay">
+    <div>
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="Dr. Jane Smith"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+        <div class="fg"><label>Email</label><input type="email" placeholder="jane@institution.org"></div>
+        <div class="fg"><label>Phone (optional)</label><input type="tel" placeholder="+33 ..."></div>
+      </div>
+      <div class="fg"><label>Organization / Institution</label><input type="text" placeholder="e.g. CNRS, University of Marseille"></div>
+      <div class="fg"><label>I am a</label><select><option>Scientist / Researcher</option><option>Laboratory Manager</option><option>Aquaculturist</option><option>Aquarist</option><option>Retailer / Distributor</option><option>Other</option></select></div>
+      <div class="fg"><label>Message</label><textarea placeholder="Describe your needs, products of interest, or questions..."></textarea></div>
+      <button class="btn btn-teal">Submit Request →</button>
+    </div>
+    <div class="ci">
+      <h3>Contact Information</h3>
+      <p>Our team of scientists, technicians, and specialists typically responds within one business day.</p>
+      <div class="cd"><div class="cd-ic">📍</div>Marseille, France</div>
+      <div class="cd"><div class="cd-ic">✉</div>contact@planktovie.biz</div>
+      <div class="cd"><div class="cd-ic">🌐</div>planktovie.biz</div>
+      <h3 style="margin-top:1.75rem">International Distribution</h3>
+      <p>We work with distributors worldwide to ensure prompt local delivery. Contact us to find a distributor in your region or to become a distribution partner.</p>
+      <h3 style="margin-top:1.75rem">Events</h3>
+      <p>Meet us at international zebrafish, aquaculture, and microalgae conferences throughout the year. See our Events page for upcoming appearances.</p>
+    </div>
+  </div></div></section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="mainFooter"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo" onclick="go('home')" style="cursor:pointer"><div class="logo-mark"><img src="https://planktovie.biz/wp-content/uploads/2018/09/plankto-logo-short-e1685367756173.png" alt="Planktovie" style="width:100%;height:100%;object-fit:contain"></div><span class="logo-text">PLANKTOVIE</span></div>
+      <p>Nutritional solutions and precision equipment for aquatic organisms. Serving research, aquaculture, and aquariology since 2016.</p>
+    </div>
+    <div class="foot-col"><h5>Catalog</h5><a onclick="go('shop')">Live Feed</a><a onclick="go('shop')">Dry Feed</a><a onclick="go('shop')">Equipment</a><a onclick="go('shop')">Salts</a><a onclick="go('shop')">Tests</a></div>
+    <div class="foot-col"><h5>Resources</h5><a onclick="go('resources')">Publications</a><a onclick="go('resources')">Protocols</a><a onclick="go('resources')">Videos</a><a onclick="go('resources')">FAQ</a></div>
+    <div class="foot-col"><h5>Company</h5><a onclick="go('about')">About Us</a><a onclick="go('brand')">Our Brand</a><a onclick="go('training')">Training</a><a onclick="go('contact')">Contact</a></div>
+    <div class="foot-col"><h5>Legal</h5><a>Legal Notice</a><a>Privacy Policy</a><a>Terms of Sale</a><a>Careers</a></div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Planktovie SAS — Marseille, France</span>
+    <div class="foot-certs"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> IDEXX</span><span>CNRS</span><span>H2020</span><a>EN</a><a>FR</a></div>
+  </div>
+</div></footer>
+
+<script>
+const B='https://planktovie.biz/wp-content/uploads/';
+const products=[
+  {id:1,name:"L-type Rotifers (1 Million)",cat:"Live Feed",price:74.46,img:B+'2018/09/B003-5-l_-type-rotifers-1M-2-300x300.png',tag:"",tc:""},
+  {id:2,name:"L-type Rotifers (5 Million)",cat:"Live Feed",price:295.48,img:B+'2018/09/B003-5-l_-type-rotifers-5M-3-300x300.png',tag:"",tc:""},
+  {id:3,name:"L-type Rotifers (10 Million)",cat:"Live Feed",price:442.61,img:B+'2018/09/B005-l_-type-rotifers-10M-certified-300x300.png',tag:"Best Seller",tc:"tag-best"},
+  {id:4,name:"RG Complete (947 ML)",cat:"Live Feed",price:113.36,img:B+'2018/09/B002-RG-complete-1L-1-5-300x300.png',tag:"",tc:""},
+  {id:5,name:"LPB Frozen Shellfish Diet 1L",cat:"Live Feed",price:100.88,img:B+'2018/09/B002-RG-complete-1L-1-5-300x300.png',tag:"",tc:""},
+  {id:6,name:"Tetraselmis 3600 1L",cat:"Live Feed",price:140.20,img:B+'2018/09/B002-RG-complete-1L-1-5-300x300.png',tag:"",tc:""},
+  {id:7,name:"FishGun D2: Solid Feed Dispenser",cat:"Dispenser",price:2734.01,img:B+'2020/09/1-300x300.png',tag:"Professional",tc:"tag-pro"},
+  {id:8,name:"FishGun L3: Zooplankton Dispenser",cat:"Dispenser",price:3589.72,img:B+'2023/09/image_50366977-removebg-preview-300x300.png',tag:"Professional",tc:"tag-pro"},
+  {id:9,name:"75 ml Diet-Tube — FishGun",cat:"Accessory",price:137.77,img:B+'2020/09/3-300x300.png',tag:"",tc:""},
+  {id:10,name:"Gemma Micro ZF",cat:"Dry Feed",price:96.04,img:B+'2017/09/Capture-decran-2025-07-28-164419.png',tag:"Best Seller",tc:"tag-best"},
+  {id:11,name:"Growing Micro Asta+ 300μm",cat:"Dry Feed",price:42.50,img:B+'2018/10/nourri-secheOK.png',tag:"Planktovie",tc:"tag-brand"},
+  {id:12,name:"Growing Micro 100μm",cat:"Dry Feed",price:39.90,img:B+'2018/10/nourri-secheOK.png',tag:"Planktovie",tc:"tag-brand"},
+  {id:13,name:"WaterLink Spin Touch Photometer",cat:"Testing",price:2764.03,img:B+'2020/12/photometre-300x300.jpg',tag:"Professional",tc:"tag-pro"},
+  {id:14,name:"Freshwater Test Disks — SpinTouch",cat:"Testing",price:505.98,img:B+'2021/07/LF1XeCxQ-300x300.png',tag:"",tc:""},
+  {id:15,name:"Seawater Test Disks — SpinTouch",cat:"Testing",price:654.17,img:B+'2021/07/w3BQL9Hw-300x300.png',tag:"",tc:""},
+  {id:16,name:"Electrostatic Labels",cat:"Equipment",price:13.50,img:B+'2022/01/VERT-300x300.webp',tag:"",tc:""},
+  {id:17,name:"Compact Culture System",cat:"Equipment",price:156.78,img:B+'2018/09/A002-CCS_kit-1-300x300.png',tag:"",tc:""},
+  {id:18,name:"Conical Falcon Tubes — 50 ml",cat:"Equipment",price:8.48,img:B+'2020/08/Tube-falcon-50-ml-300x300.png',tag:"",tc:""},
+  {id:19,name:"Desiccant Bags",cat:"Accessory",price:7.20,img:B+'2019/10/bag-dessiccant-300x300.jpg',tag:"",tc:""},
+  {id:20,name:"Round NFC Tags (x100)",cat:"Equipment",price:60.00,img:B+'2019/09/NFC-chips-300x300.jpg',tag:"",tc:""},
+  {id:21,name:"Zooplankton Reactor",cat:"Equipment",price:616.03,img:B+'2019/10/admin-ajax.jpg',tag:"",tc:""},
+  {id:22,name:"Sanitary Analysis of Culture",cat:"Testing",price:420.00,img:B+'2020/01/Analyse-sanitaires-Pathogen-free-1-300x300.png',tag:"",tc:""},
+  {id:23,name:"Triton Lab's N-DOC Test",cat:"Testing",price:55.20,img:B+'2019/11/7-300x300.png',tag:"Sale",tc:"tag-sale"},
+  {id:24,name:"Triton Lab's ICP-OES Test",cat:"Testing",price:55.20,img:B+'2019/11/8-300x300.png',tag:"Sale",tc:"tag-sale"},
+];
+let cart=[];
+
+function renderProducts(){
+  document.getElementById('productGrid').innerHTML=products.map(p=>`
+    <div class="pc"><div class="pc-img">${p.tag?`<span class="pc-tag ${p.tc}">${p.tag}</span>`:''}<img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="pc-body">
+      <div class="pc-cat">${p.cat}</div><div class="pc-name">${p.name}</div><div class="pc-price">€${p.price.toFixed(2)}</div>
+      <button class="pc-btn" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+    </div></div>`).join('');
+}
+
+function addToCart(id){const p=products.find(x=>x.id===id);const e=cart.find(x=>x.id===id);if(e)e.qty++;else cart.push({...p,qty:1});updateCart();showToast(p.name+' added to cart')}
+function updateCart(){
+  const b=document.getElementById('cartBadge'),n=cart.reduce((s,i)=>s+i.qty,0);
+  b.textContent=n;b.classList.toggle('hide',n===0);
+  document.getElementById('cBody').innerHTML=cart.length?cart.map(i=>`<div class="c-item"><div class="c-item-img"><img src="${i.img}" alt="${i.name}" style="width:100%;height:100%;object-fit:contain"></div><div class="c-item-info"><div class="c-item-name">${i.name}</div><div class="c-item-price">€${i.price.toFixed(2)}</div><div class="c-item-qty"><button onclick="chg(${i.id},-1)">−</button><span>${i.qty}</span><button onclick="chg(${i.id},1)">+</button></div><div class="c-item-rm" onclick="rm(${i.id})">Remove</div></div></div>`).join(''):'<div class="c-empty">Your cart is empty.</div>';
+  document.getElementById('cTotal').textContent='€'+cart.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2);
+}
+function chg(id,d){const i=cart.find(x=>x.id===id);if(i){i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id)}updateCart()}
+function rm(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function toggleCart(){document.getElementById('cOver').classList.toggle('open');document.getElementById('cDraw').classList.toggle('open')}
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const m={home:0,shop:1,brand:2,training:3,resources:4,about:5};
+  if(m[page]!==undefined)document.querySelectorAll('.nav-link')[m[page]]?.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+renderProducts();
+</script>
+</body>
+</html>
