@@ -41,8 +41,8 @@ input,select,textarea{font-family:inherit;font-size:inherit}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
 .nav-left{display:flex;align-items:center;gap:2rem}
 .logo{display:flex;align-items:center;gap:.5rem;cursor:pointer}
-.logo-mark{width:28px;height:28px}
-.logo-mark svg{width:100%;height:100%}
+.logo-mark{height:32px}
+.logo-mark img{height:100%;width:auto;object-fit:contain}
 .logo-text{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--navy);letter-spacing:-.01em}
 .nav-links{display:flex;gap:.15rem}
 .nav-link{padding:.35rem .7rem;font-size:.82rem;font-weight:500;color:var(--gray-600);border-radius:4px;transition:all .15s;cursor:pointer}
@@ -426,8 +426,7 @@ input,select,textarea{font-family:inherit;font-size:inherit}
 <nav class="nav"><div class="wrap nav-inner">
   <div class="nav-left">
     <div class="logo" onclick="go('home')">
-      <div class="logo-mark"><img src="https://planktovie.biz/wp-content/uploads/2018/09/plankto-logo-short-e1685367756173.png" alt="Planktovie" style="width:100%;height:100%;object-fit:contain"></div>
-      <span class="logo-text">PLANKTOVIE</span>
+      <div class="logo-mark"><img src="logo-labo-transparent.png" alt="Planktovie"></div>
     </div>
     <div class="nav-links">
       <div class="nav-link active" onclick="go('home')">Home</div>
@@ -665,16 +664,23 @@ input,select,textarea{font-family:inherit;font-size:inherit}
 <div class="page" id="page-contact">
   <div class="pg-head"><div class="wrap"><div class="crumb"><a onclick="go('home')">Home</a> / Contact</div><h1>Request a Quote</h1><p>Get in touch for institutional pricing, custom solutions, or technical inquiries.</p></div></div>
   <section class="sec"><div class="wrap"><div class="contact-lay">
-    <div>
-      <div class="fg"><label>Full Name</label><input type="text" placeholder="Dr. Jane Smith"></div>
+    <div id="quoteForm">
+      <div class="fg"><label>Full Name *</label><input type="text" id="qName" placeholder="Dr. Jane Smith"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
-        <div class="fg"><label>Email</label><input type="email" placeholder="jane@institution.org"></div>
-        <div class="fg"><label>Phone (optional)</label><input type="tel" placeholder="+33 ..."></div>
+        <div class="fg"><label>Email *</label><input type="email" id="qEmail" placeholder="jane@institution.org"></div>
+        <div class="fg"><label>Phone (optional)</label><input type="tel" id="qPhone" placeholder="+33 ..."></div>
       </div>
-      <div class="fg"><label>Organization / Institution</label><input type="text" placeholder="e.g. CNRS, University of Marseille"></div>
-      <div class="fg"><label>I am a</label><select><option>Scientist / Researcher</option><option>Laboratory Manager</option><option>Aquaculturist</option><option>Aquarist</option><option>Retailer / Distributor</option><option>Other</option></select></div>
-      <div class="fg"><label>Message</label><textarea placeholder="Describe your needs, products of interest, or questions..."></textarea></div>
-      <button class="btn btn-teal">Submit Request →</button>
+      <div class="fg"><label>Organization / Institution</label><input type="text" id="qOrg" placeholder="e.g. CNRS, University of Marseille"></div>
+      <div class="fg"><label>I am a</label><select id="qRole"><option>Scientist / Researcher</option><option>Laboratory Manager</option><option>Aquaculturist</option><option>Aquarist</option><option>Retailer / Distributor</option><option>Other</option></select></div>
+      <div class="fg"><label>Message *</label><textarea id="qMsg" placeholder="Describe your needs, products of interest, or questions..."></textarea></div>
+      <div id="qError" style="display:none;padding:.5rem .75rem;background:#fbe9e7;color:#c0392b;font-size:.8rem;border-radius:4px;margin-bottom:.75rem"></div>
+      <button class="btn btn-teal" id="qBtn" onclick="submitQuote()">Submit Request →</button>
+    </div>
+    <div id="quoteSuccess" style="display:none;padding:2.5rem 1rem;text-align:center">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h3 style="font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--navy);margin-bottom:.4rem">Quote Request Sent</h3>
+      <p style="font-size:.88rem;color:var(--gray-500);max-width:360px;margin:0 auto .75rem">Thank you. Our team will review your request and respond within one business day.</p>
+      <button class="btn btn-outline btn-sm" onclick="resetQuoteForm()">Send Another Request</button>
     </div>
     <div class="ci">
       <h3>Contact Information</h3>
@@ -799,7 +805,7 @@ input,select,textarea{font-family:inherit;font-size:inherit}
           <div class="ck-panel-head"><div class="step">2</div><h3>Shipping Method</h3></div>
           <div class="ck-panel-body">
             <div class="ck-radio-group" id="shipMethods">
-              <div class="ck-radio selected" onclick="selectShip(this,0)">
+              <div class="ck-radio selected" onclick="selectShip(this,12.90)">
                 Standard Delivery<span class="r-price">€12.90</span>
               </div>
               <div class="ck-radio" onclick="selectShip(this,25)">
@@ -874,7 +880,7 @@ input,select,textarea{font-family:inherit;font-size:inherit}
 <footer class="footer" id="mainFooter"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <div class="logo" onclick="go('home')" style="cursor:pointer"><div class="logo-mark"><img src="https://planktovie.biz/wp-content/uploads/2018/09/plankto-logo-short-e1685367756173.png" alt="Planktovie" style="width:100%;height:100%;object-fit:contain"></div><span class="logo-text">PLANKTOVIE</span></div>
+      <div class="logo" onclick="go('home')" style="cursor:pointer"><div class="logo-mark"><img src="logo-labo-transparent.png" alt="Planktovie"></div></div>
       <p>Nutritional solutions and precision equipment for aquatic organisms. Serving research, aquaculture, and aquariology since 2016.</p>
     </div>
     <div class="foot-col"><h5>Catalog</h5><a onclick="go('shop')">Live Feed</a><a onclick="go('shop')">Dry Feed</a><a onclick="go('shop')">Equipment</a><a onclick="go('shop')">Salts</a><a onclick="go('shop')">Tests</a></div>
@@ -1032,9 +1038,20 @@ function viewProduct(id){
   document.getElementById('galleryImg').innerHTML=`<img src="${p.img}" alt="${p.name}">`;
   document.getElementById('pdCat').textContent=p.cat;
   document.getElementById('pdName').textContent=p.name;
-  document.getElementById('pdPrice').textContent='€'+p.price.toFixed(2);
+  document.getElementById('pdPrice').textContent=p.price>0?'€'+p.price.toFixed(2):'Contact us';
   document.getElementById('pdQty').textContent='1';
   document.getElementById('pdAddBtn').onclick=function(){addToCartQty(p.id)};
+
+  // Hide add-to-cart actions for price-0 products, show quote button instead
+  const pdActions=document.querySelector('.pd-actions');
+  if(p.price>0){
+    document.querySelector('.pd-qty').style.display='flex';
+    document.getElementById('pdAddBtn').style.display='block';
+    document.getElementById('pdAddBtn').textContent='Add to Cart';
+  } else {
+    document.querySelector('.pd-qty').style.display='none';
+    document.getElementById('pdAddBtn').style.display='none';
+  }
 
   // Reset gallery to image tab
   switchGalleryTab('img');
@@ -1046,7 +1063,7 @@ function viewProduct(id){
 
   // Only show 3D tab for FishGun/Dispenser products
   const tab3d=document.getElementById('tab3d');
-  tab3d.style.display=(p.cat==='Feed Dispenser')?'block':'none';
+  tab3d.style.display=(p.cat==='Feed Dispenser')?'':'none';
 
   // Tag
   const tw=document.getElementById('pdTagWrap');
@@ -1060,7 +1077,7 @@ function viewProduct(id){
   // Specs
   document.getElementById('pdSpecs').innerHTML=`
     <div class="pd-spec"><span class="spec-label">Category</span><span class="spec-value">${p.cat}</span></div>
-    <div class="pd-spec"><span class="spec-label">Brand</span><span class="spec-value">${p.price>500?'Planktovie':'Planktovie / Partner'}</span></div>
+    <div class="pd-spec"><span class="spec-label">Brand</span><span class="spec-value">${p.brand}</span></div>
     <div class="pd-spec"><span class="spec-label">Reference</span><span class="spec-value">PKV-${String(p.id).padStart(4,'0')}</span></div>
     <div class="pd-spec"><span class="spec-label">Availability</span><span class="spec-value" style="color:var(--green)">In Stock</span></div>
     <div class="pd-spec"><span class="spec-label">Certification</span><span class="spec-value">IDEXX Sanitary Tested</span></div>
@@ -1121,6 +1138,30 @@ function go(page){
   const m={home:0,shop:1,brand:2,training:3,resources:4,about:5};
   if(m[page]!==undefined)document.querySelectorAll('.nav-link')[m[page]]?.classList.add('active');
   window.scrollTo({top:0,behavior:'instant'});
+  // Close mobile nav if open
+  const mn=document.getElementById('mobileNav');
+  if(mn)mn.classList.remove('open');
+}
+
+function toggleMobile(){
+  let mn=document.getElementById('mobileNav');
+  if(!mn){
+    mn=document.createElement('div');
+    mn.id='mobileNav';
+    mn.style.cssText='position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--white);z-index:99;padding:1.5rem;display:none;flex-direction:column;gap:.25rem;overflow-y:auto;border-top:1px solid var(--gray-100)';
+    ['Home:home','Catalog:shop','Our Brand:brand','Training:training','Resources:resources','About:about','Request Quote:contact'].forEach(item=>{
+      const [label,page]=item.split(':');
+      const a=document.createElement('div');
+      a.textContent=label;
+      a.style.cssText='padding:.75rem 0;font-size:1rem;font-weight:500;color:var(--gray-700);border-bottom:1px solid var(--gray-100);cursor:pointer';
+      a.onclick=()=>go(page);
+      mn.appendChild(a);
+    });
+    document.body.appendChild(mn);
+  }
+  const isOpen=mn.style.display==='flex';
+  mn.style.display=isOpen?'none':'flex';
+  mn.classList.toggle('open',!isOpen);
 }
 
 // ─── 3D VIEWER ───
@@ -1491,9 +1532,9 @@ function highlightMatch(text,query){
 }
 
 function renderSearchResults(q){
-  const body=document.getElementById('searchBody');
+  const sBody=document.getElementById('searchBody');
   const def=document.getElementById('searchDefault');
-  if(!q){def.style.display='block';body.querySelectorAll('.search-group-label,.search-result,.search-result-page,.search-no').forEach(e=>e.remove());return}
+  if(!q){def.style.display='block';sBody.querySelectorAll('.search-group-label,.search-result,.search-result-page,.search-no').forEach(e=>e.remove());return}
   def.style.display='none';
   const ql=q.toLowerCase();
 
@@ -1540,8 +1581,8 @@ function renderSearchResults(q){
   }
 
   // Remove old results, keep default
-  body.querySelectorAll('.search-group-label,.search-result,.search-result-page,.search-no,.search-empty:not(#searchDefault)').forEach(e=>e.remove());
-  body.insertAdjacentHTML('beforeend',html);
+  sBody.querySelectorAll('.search-group-label,.search-result,.search-result-page,.search-no,.search-empty:not(#searchDefault)').forEach(e=>e.remove());
+  sBody.insertAdjacentHTML('beforeend',html);
   searchFocusIdx=-1;
 }
 
@@ -1645,6 +1686,55 @@ function placeOrder(){
   document.getElementById('ckSuccess').classList.add('show');
   cart=[];updateCart();
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── QUOTE FORM ───
+async function submitQuote(){
+  const name=document.getElementById('qName').value.trim();
+  const email=document.getElementById('qEmail').value.trim();
+  const phone=document.getElementById('qPhone').value.trim();
+  const organization=document.getElementById('qOrg').value.trim();
+  const role=document.getElementById('qRole').value;
+  const message=document.getElementById('qMsg').value.trim();
+  const errEl=document.getElementById('qError');
+  const btn=document.getElementById('qBtn');
+
+  errEl.style.display='none';
+
+  if(!name||!email||!message){
+    errEl.textContent='Please fill in all required fields (name, email, message).';
+    errEl.style.display='block';return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    errEl.textContent='Please enter a valid email address.';
+    errEl.style.display='block';return;
+  }
+
+  btn.textContent='Sending...';btn.disabled=true;btn.style.opacity='.6';
+
+  try{
+    const res=await fetch('/api/quote',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,email,phone,organization,role,message})
+    });
+    const data=await res.json();
+    if(!res.ok) throw new Error(data.error||'Failed to send');
+    document.getElementById('quoteForm').style.display='none';
+    document.getElementById('quoteSuccess').style.display='block';
+  }catch(e){
+    errEl.textContent=e.message||'Something went wrong. Please try again or email us directly.';
+    errEl.style.display='block';
+  }finally{
+    btn.textContent='Submit Request →';btn.disabled=false;btn.style.opacity='1';
+  }
+}
+
+function resetQuoteForm(){
+  document.getElementById('quoteForm').style.display='block';
+  document.getElementById('quoteSuccess').style.display='none';
+  ['qName','qEmail','qPhone','qOrg','qMsg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('qError').style.display='none';
 }
 
 renderProducts();
